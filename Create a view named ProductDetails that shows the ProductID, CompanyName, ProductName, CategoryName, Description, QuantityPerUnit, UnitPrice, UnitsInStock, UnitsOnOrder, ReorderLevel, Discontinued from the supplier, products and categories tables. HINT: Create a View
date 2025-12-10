@@ -1,0 +1,21 @@
+CREATE VIEW ProductDetails AS
+SELECT
+	pd.ProductID,
+    sp.CompanyName,
+    pd.ProductName,
+    ca.CategoryName,
+    ca.Description,
+    pd.QuantityPerUnit,
+    pd.UnitPrice,
+    pd.UnitsInStock,
+    pd.UnitsOnOrder,
+    pd.ReorderLevel,
+    pd.Discontinued
+FROM
+	suppliers sp
+INNER JOIN
+	products pd
+    USING(SupplierID)
+INNER JOIN
+	categories ca
+    USING(CategoryID);
